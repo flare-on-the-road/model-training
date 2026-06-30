@@ -1,0 +1,28 @@
+학습 명령어
+python RT-DETR/rtdetrv2_pytorch/tools/train.py \
+  -c RT-DETR/rtdetrv2_pytorch/configs/rtdetrv2/rtdetrv2_hgnetv2_l_tunnel_v4.yml
+
+config에서 팀원이 바꿔야 할 경로들
+output_dir:  # 본인 경로로 수정
+tuning:   # v3 가중치 경로 
+
+config에서 팀원이 바꿔야 할 경로들 (rtdetrv2_hgnetv2_l_tunnel_v4.yml 안)
+output_dir:  # 본인 경로로 수정
+tuning:     # v3 가중치 경로 (파인튜닝 시작점)
+
+train_dataloader:
+  dataset:
+    img_folder: # 학습 이미지 파일 저장경로
+    ann_file:  # 학습 이미지의 라벨 파일 저장경로
+
+val_dataloader:
+  dataset:
+    img_folder: # 검증 이미지 파일 저장경로
+    ann_file:  # 검증 이미지의 라벨 파일 저장경로
+
+주요 하이퍼파라미터 요약
+- 모델: RT-DETRv2 HGNetv2-L
+- 클래스: 3개 (fire, smoke, carlight)
+- epochs: 50, batch: 8
+- optimizer: AdamW (lr=1e-4, backbone lr=5e-6)
+- v3 best.pth에서 파인튜닝
